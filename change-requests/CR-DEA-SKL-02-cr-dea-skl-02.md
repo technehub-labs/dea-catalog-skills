@@ -3,6 +3,7 @@
 **Status**: Landed (this PR)
 **Layer**: Catalog content (interlock completion)
 **Owner**: Emmanuel A. Otchere
+**Reviewer**: Emmanuel A. Otchere
 **Date**: 2026-11-16
 **Admission authority**: yes (bounded admission of the exact interlock gap, materialized through the CR-DEA-SKL-01 pipeline)
 **Trigger**: The roles<->skills interlock: the roles catalog's 1,252 records reference **742** distinct `skills:skill-*` ids; the skills catalogue published only the 735 the build pipeline resolved (718 batch-referenced + 17 seed). 7 referenced skills had no record — every role→skill edge pointing at them was pending. Actors and stakeholders carry no direct skill references (roles is the consumer). This CR closes the gap to 742/742.
