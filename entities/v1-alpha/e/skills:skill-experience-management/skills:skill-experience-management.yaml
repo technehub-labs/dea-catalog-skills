@@ -6,8 +6,8 @@ description: >-
   executing and improving experience management work so that roleholders can deliver and
   assure experience management outcomes. Evidenced by the citing roles records in
   technehub-labs/dea-catalog-roles (health and public-sector operating models).
-version: 0.1.0
-lifecycle_status: proposed
+version: 0.2.0
+lifecycle_status: active
 skill_domain: health
 tags:
   - domain-capability
@@ -23,8 +23,16 @@ metadata:
     type: discovery
     reference: 'roles:role-patient-experience-manager'
     asserted_by: catalog-seed
-    verification_status: unverified
+    verification_status: verified
   required_by:
     batch_roles: 1
     admitted_roles: 0
     example_role: 'roles:role-patient-experience-manager'
+  admission:
+    cr: CR-DEA-SKL-03
+    date: '2026-12-06'
+    actor: Emmanuel A. Otchere
+    basis: >-
+      demand-recurrence: required_by demand from the dea-catalog-roles corpus (citing roles
+      records are the per-record evidence; edges resolved and verified by CR-DEA-SKL-02,
+      742/742 interlock)
