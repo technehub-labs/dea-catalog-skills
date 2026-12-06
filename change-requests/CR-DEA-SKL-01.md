@@ -5,6 +5,7 @@
 | CR id | CR-DEA-SKL-01 |
 | Owner | Emmanuel A. Otchere |
 | Author | Emmanuel A. Otchere |
+| **Reviewer** | Emmanuel A. Otchere |
 | Status | Proposed |
 | Date | 2026-11-12 |
 | Scope | dea-catalog-skills (schemas, ingestion, scripts, entities, industries, CATALOG.yaml, dependencies.yaml) |
