@@ -71,7 +71,7 @@ Do not store inverse `required_by` assertions here, invent a `skills:` ID in a c
 
 - [dea-metamodel](https://github.com/technehub-labs/dea-metamodel) — normative entity, relationship and schema definitions.
 - [dea-catalog-roles](https://github.com/technehub-labs/dea-catalog-roles) — canonical Role records and Role → Skill requirements.
-- [dea-catalog-actors](https://github.com/technehub-labs/dea-catalog-actors) — canonical Actor records and evidenced Actor → Skill possession.
+- [dea-catalog-actors](https://github.com/technehub-labs/dea-catalog-actors) — canonical Actor records and Actor → Role fulfilment; Actor → Skill possession remains unresolved under dea-metamodel#251.
 - [dea-metaframework](https://github.com/technehub-labs/dea-metaframework) — catalogue storage and conformance conventions.
 
 ## Licence
