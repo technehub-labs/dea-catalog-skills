@@ -11,7 +11,7 @@ metamodel:
 catalog:
   name: Skill
   repo: technehub-labs/dea-catalog-skills
-  status: proposed
+  status: active
 
 links:
   metamodel_repo: https://github.com/technehub-labs/dea-metamodel
