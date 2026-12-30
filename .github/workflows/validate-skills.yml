@@ -1,0 +1,26 @@
+# Continuous validation contract for canonical Skill records and the published index.
+name: validate-skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  skills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Install validation dependencies
+        run: python -m pip install pyyaml jsonschema referencing
+      - name: Validate ingestion manifest, sharded records and Skill schemas
+        run: python scripts/validate_ingestion.py
+      - name: Validate published catalogue index and metamodel pointer
+        run: python scripts/validate_catalog.py
