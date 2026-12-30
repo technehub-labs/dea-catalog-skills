@@ -38,5 +38,7 @@ model_relationships:
       are independently governed by each relationship instance under the
       metamodel. Revalidate this
       dependency against the current approved Roles and Skills revisions
-      before a new coordinated release; a historical 742/742 interlock is
-      not a substitute for current pin-pair conformance evidence.
+      before a new coordinated release. CR-024 owner confirmation and
+      immutable pin-pair qualification are tracked in Skills issue #10; a
+      historical 742/742 interlock is not a substitute for current pin-pair
+      conformance evidence.
