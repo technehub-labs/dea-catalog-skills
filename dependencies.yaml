@@ -32,7 +32,11 @@ model_relationships:
     note: >-
       Stored instance edges live on the Role side (source Role, target Skill,
       relationship_type: requires) per CR-2 S7/S8. The inverse required-by
-      view is generated and is never stored on Skill records. Revalidate this
+      view is generated and is never stored on Skill records. The 742/742
+      result establishes target identity resolution only; it does not certify
+      relationship status, evidence quality, or current-use eligibility. Those
+      are independently governed by each relationship instance under the
+      metamodel. Revalidate this
       dependency against the current approved Roles and Skills revisions
       before a new coordinated release; a historical 742/742 interlock is
       not a substitute for current pin-pair conformance evidence.
