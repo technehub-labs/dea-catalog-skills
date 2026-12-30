@@ -37,7 +37,7 @@ def main() -> int:
     updated = 0
     for path in records:
         content = path.read_text(encoding="utf-8")
-        new, count = re.subn(r"(?m)^  metamodel_version: v0\\.3\\.0$", f"  metamodel_version: {version}", content)
+        new, count = re.subn(r"(?m)^  metamodel_version: v0\.3\.0$", f"  metamodel_version: {version}", content)
         if count != 1:
             raise SystemExit(f"{path}: expected one metadata metamodel_version v0.3.0, found {count}")
         path.write_text(new, encoding="utf-8")
@@ -47,7 +47,7 @@ def main() -> int:
 
     csv_path = ROOT / "ingestion/bulk-742-skills.csv"
     csv_text = csv_path.read_text(encoding="utf-8")
-    csv_text, csv_count = re.subn(r",v0\\.3\\.0,", f",{version},", csv_text)
+    csv_text, csv_count = re.subn(r",v0\.3\.0,", f",{version},", csv_text)
     if csv_count != 742:
         raise SystemExit(f"expected 742 ingestion model pins, found {csv_count}")
     csv_path.write_text(csv_text, encoding="utf-8")
