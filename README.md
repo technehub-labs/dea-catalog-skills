@@ -53,7 +53,7 @@ The Role catalogue consumes Skills through canonical `skills:` identifiers. Its 
 
 The Actors catalogue must not use `dea:has-skill` to consume business-profile Skill identities: the normative registry constrains that relationship to Agent → AgentSkill. Until [dea-metamodel#251](https://github.com/technehub-labs/dea-metamodel/issues/251) resolves the business-profile possession semantics, Actor capabilities remain descriptive or are represented through the currently valid Actor → Role `dea:fulfills` relationship. Role requirements must not be treated as proof of individual possession.
 
-Cross-catalogue references are one-way, embedded and resolved against an approved immutable catalogue revision (pin). They are not runtime lookups and do not create back-references in the target catalogue. Upstream changes trigger the applicable referential-integrity revalidation; they do not retroactively rewrite rooted identity.
+Cross-catalogue references are one-way and source-owned; they are not runtime lookups and do not create back-references in the target catalogue. The Role → Skill check currently resolves against the Skills default branch rather than an owner-approved immutable snapshot pair. Skills and Roles are not yet enrolled in the central CR-024 adoption/pin registers. This is tracked in [issue #10](https://github.com/technehub-labs/dea-catalog-skills/issues/10); do not treat the historical 742/742 interlock as a pin-qualified release. Upstream changes trigger the applicable referential-integrity revalidation; they do not retroactively rewrite rooted identity.
 
 ## How to use this catalogue
 
