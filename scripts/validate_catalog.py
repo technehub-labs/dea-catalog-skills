@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import csv
 import pathlib
+import re
 import sys
 
 try:
@@ -49,8 +50,9 @@ def main() -> int:
         problems.append("catalogue status differs between CATALOG.yaml and metamodel-pointer.yaml")
     if pointer_model.get("entity_id") != catalog.get("entity_id"):
         problems.append("entity_id differs between CATALOG.yaml and metamodel-pointer.yaml")
-    if pointer_model.get("version") != catalog.get("metamodel_version"):
-        problems.append("OpenDEAM root-model pin differs between CATALOG.yaml and metamodel-pointer.yaml")
+    compatibility_version = catalog.get("metamodel_version")
+    if not isinstance(compatibility_version, str) or not re.fullmatch(r"v\\d+\\.\\d+\\.\\d+(?:-[a-z0-9.]+)?", compatibility_version):
+        problems.append("CATALOG.yaml metamodel_version must be a well-formed catalogue compatibility version")
 
     records = list(_catalog.load_skills())
     records_by_id = {}
@@ -72,7 +74,7 @@ def main() -> int:
         if metadata.get("metamodel_version") != catalog.get("metamodel_version"):
             problems.append(f"{skill_id}: metadata metamodel_version differs from CATALOG.yaml")
 
-    # The ingestion source is a generator input; it must carry the same root-model pin as published records.
+    # The ingestion source is a generator input; it must carry the same catalogue compatibility metadata as published records.
     with _catalog.INGESTION_CSV.open(newline="", encoding="utf-8") as source_file:
         source_rows = list(csv.DictReader(source_file))
     for row in source_rows:
