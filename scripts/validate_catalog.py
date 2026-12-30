@@ -3,8 +3,10 @@
 
 The ingestion validator checks source-manifest integrity, candidate row
 constraints, sharded paths and the vendored Skill schema. This validator
-checks the separate published contract: CATALOG.yaml, metamodel-pointer.yaml
-and the 742 admitted entity instances must describe the same catalogue.
+checks catalogue identity and compatibility metadata across CATALOG.yaml,
+metamodel-pointer.yaml, the ingestion source and the 742 admitted entities.
+The OpenDEAM root-model pin in metamodel-pointer.yaml is validated separately
+by the reusable allocation workflow.
 """
 from __future__ import annotations
 
@@ -50,6 +52,8 @@ def main() -> int:
         problems.append("catalogue status differs between CATALOG.yaml and metamodel-pointer.yaml")
     if pointer_model.get("entity_id") != catalog.get("entity_id"):
         problems.append("entity_id differs between CATALOG.yaml and metamodel-pointer.yaml")
+    # CATALOG compatibility metadata is not the OpenDEAM root-model pin in pointer_model.version.
+    # The reusable validate-allocation workflow owns that separate root-model check.
     compatibility_version = catalog.get("metamodel_version")
     if not isinstance(compatibility_version, str) or not re.fullmatch(r"v\d+\.\d+\.\d+(?:-[a-z0-9.]+)?", compatibility_version):
         problems.append("CATALOG.yaml metamodel_version must be a well-formed catalogue compatibility version")
