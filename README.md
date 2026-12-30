@@ -12,13 +12,15 @@ The catalogue is a semantic content layer, not a role catalogue, an Actor regist
 
 - **Entity type:** `dea:entity-skill` (`SKL`)
 - **Allocation:** L3 — People, Skills & Culture
-- **OpenDEAM root-model pin:** `v0.3.0` (ADR-0003)
+- **Legacy OpenDEAM consumer pin:** `v0.3.0` (ADR-0003); current root-model release is `v0.9.5`. Pin/projection alignment is pending [issue #12](https://github.com/technehub-labs/dea-catalog-skills/issues/12).
+- **Root-model allocation lifecycle:** `planned` in OpenDEAM `v0.9.5`; this is distinct from the catalogue's active content lifecycle.
+- **Vendored Skill schema bundle:** `1.0.0`; this schema version is distinct from the OpenDEAM root-model version.
 - **Catalogue status:** active
 - **Canonical records:** 742 active Skills
 - **Admission:** CR-DEA-SKL-03; the corpus was promoted to active `0.2.0` on 2026-12-06.
 - **Machine-readable index:** [`CATALOG.yaml`](./CATALOG.yaml)
 
-The index is the authoritative published inventory and supplies each canonical ID, lifecycle state, version and id-derived record path. Do not infer catalogue state from older allocation notes or historical issue descriptions.
+The index is the authoritative published inventory and supplies each canonical ID, lifecycle state, version and id-derived record path. The current catalogue content is active, but its allocation pointer and entity metadata still carry the legacy `v0.3.0` model pin; do not interpret the green legacy allocation workflow as current-release conformance.
 
 ## Semantic relationships and ownership
 
@@ -49,11 +51,11 @@ Lifecycle transitions and admission evidence are governed through this repositor
 
 ## Cross-catalogue integrity
 
-The Role catalogue consumes Skills through canonical `skills:` identifiers. Its cross-catalogue validator reads the published Skills inventory from `CATALOG.yaml` (or the entity tree fallback) and fails when a referenced ID contradicts that inventory. The completed CR-DEA-SKL-02 interlock recorded 742 distinct Skill targets resolving to 742 published records. This is an **identity-resolution result**, not proof that every referencing relationship is current or evidentially approved.
+The Role catalogue consumes Skills through canonical `skills:` identifiers. Its cross-catalogue validator reads the published Skills inventory from `CATALOG.yaml` (or the entity tree fallback) and fails when a referenced ID contradicts that inventory. The completed CR-DEA-SKL-02 interlock recorded 742 distinct Skill targets resolving to 742 published records. A fresh Roles `validate-entities` run on 2026-12-30 also checked 2,470 Role → Skill target references across those 742 distinct IDs, with zero failures and zero warnings. Both results establish **identity resolution**, not proof that every referencing relationship is current or evidentially approved.
 
 The Actors catalogue must not use `dea:has-skill` to consume business-profile Skill identities: the normative registry constrains that relationship to Agent → AgentSkill. Until [dea-metamodel#251](https://github.com/technehub-labs/dea-metamodel/issues/251) resolves the business-profile possession semantics, Actor capabilities remain descriptive or are represented through the currently valid Actor → Role `dea:fulfills` relationship. Role requirements must not be treated as proof of individual possession.
 
-Cross-catalogue references are one-way and source-owned; they are not runtime lookups and do not create back-references in the target catalogue. The Role → Skill check currently resolves against the Skills default branch rather than an owner-approved immutable snapshot pair. Skills and Roles are not yet enrolled in the central CR-024 adoption/pin registers. This is tracked in [issue #10](https://github.com/technehub-labs/dea-catalog-skills/issues/10); do not treat the historical 742/742 interlock as a pin-qualified release. Upstream changes trigger the applicable referential-integrity revalidation; they do not retroactively rewrite rooted identity.
+Cross-catalogue references are one-way and source-owned; they are not runtime lookups and do not create back-references in the target catalogue. The Role → Skill check currently resolves against the Skills default branch rather than an owner-approved immutable snapshot pair. The latest observed run is [Roles workflow run 52722781145](https://github.com/technehub-labs/dea-catalog-roles/actions/runs/52722781145), on Roles commit `74256cfef8c0a6274a50bcb2ce80dcc2b91a5e9a` and Skills main commit `c8e66ce75f9e6e63fe0eaef563456aea595f2f4a`. Skills and Roles are not yet enrolled in the central CR-024 adoption/pin registers. This is tracked in [issue #10](https://github.com/technehub-labs/dea-catalog-skills/issues/10); do not treat the historical 742/742 interlock as a pin-qualified release. Upstream changes trigger the applicable referential-integrity revalidation; they do not retroactively rewrite rooted identity.
 
 ## How to use this catalogue
 
