@@ -8,6 +8,7 @@ and the 742 admitted entity instances must describe the same catalogue.
 """
 from __future__ import annotations
 
+import csv
 import pathlib
 import sys
 
@@ -70,6 +71,13 @@ def main() -> int:
             problems.append(f"{skill_id}: metadata.catalog must be {REPOSITORY}")
         if metadata.get("metamodel_version") != catalog.get("metamodel_version"):
             problems.append(f"{skill_id}: metadata metamodel_version differs from CATALOG.yaml")
+
+    # The ingestion source is a generator input; it must carry the same root-model pin as published records.
+    with _catalog.INGESTION_CSV.open(newline="", encoding="utf-8") as source_file:
+        source_rows = list(csv.DictReader(source_file))
+    for row in source_rows:
+        if row.get("metamodel_version") != catalog.get("metamodel_version"):
+            problems.append(f"{row.get('id')}: ingestion metamodel_version differs from CATALOG.yaml")
 
     entries = catalog.get("entities") or []
     entries_by_id = {}
