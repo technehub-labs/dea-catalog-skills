@@ -1,5 +1,6 @@
 # Dependencies — Skill (SKL)
-# Cross-catalog edges defined by the OpenDEAM v0.3.0 model.
+# Legacy consumer pin: OpenDEAM v0.3.0 (ADR-0003); current root-model main is v0.9.5.
+# Resolve the allocation projection and metadata pin under Skills issue #12.
 
 model_relationships:
   - from_entity: dea:entity-skill
