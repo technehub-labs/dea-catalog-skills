@@ -2,7 +2,7 @@
 catalog:
   abbreviation: SKL
   entity_id: 'dea:entity-skill'
-  metamodel_version: v0.3.0
+  metamodel_version: v0.9.5
   repo: technehub-labs/dea-catalog-skills
   status: active
   description: A capability an individual Actor possesses or must develop. Distinct from Business Capability, which belongs to the enterprise, not a person.

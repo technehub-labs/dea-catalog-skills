@@ -13,7 +13,7 @@ tags:
   - transport
 metadata:
   catalog: technehub-labs/dea-catalog-skills
-  metamodel_version: v0.3.0
+  metamodel_version: v0.9.5
   skill_kind: domain-capability
   industries:
     - transport

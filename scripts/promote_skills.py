@@ -73,7 +73,7 @@ def regen_catalog(records):
     lines = [CATALOG_HEADER]
     lines.append("  abbreviation: SKL\n")
     lines.append("  entity_id: 'dea:entity-skill'\n")
-    lines.append("  metamodel_version: v0.3.0\n")
+    lines.append("  metamodel_version: v0.9.5\n")
     lines.append("  repo: technehub-labs/dea-catalog-skills\n")
     lines.append("  status: active\n")
     lines.append(
