@@ -1,5 +1,6 @@
 # Dependencies — Skill (SKL)
 # OpenDEAM consumer allocation projected from the authorised v0.9.5 release.
+# Catalogue compatibility metadata remains v0.3.0 and is independently governed.
 # Root-model lifecycle: planned; catalogue content lifecycle: active.
 
 model_relationships:

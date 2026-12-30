@@ -13,6 +13,7 @@ The catalogue is a semantic content layer, not a role catalogue, an Actor regist
 - **Entity type:** `dea:entity-skill` (`SKL`)
 - **Allocation:** L3 — People, Skills & Culture
 - **OpenDEAM consumer pin:** `v0.9.5`, projected from the authorised root-model release.
+- **Catalogue compatibility metadata:** `v0.3.0` in `CATALOG.yaml`, Skill record metadata and ingestion source; this is not the OpenDEAM root-model release pin.
 - **Root-model allocation lifecycle:** `planned` in OpenDEAM `v0.9.5`; this is distinct from the catalogue's active content lifecycle.
 - **Vendored Skill schema bundle:** `1.0.0`; this schema version is distinct from the OpenDEAM root-model version.
 - **Catalogue status:** active

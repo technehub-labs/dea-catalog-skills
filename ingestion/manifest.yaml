@@ -1,5 +1,5 @@
 source: ingestion/bulk-742-skills.csv
-sha256: 9473bff57b1c6c02d4a2b4950ea3ef9e1b45b1e9f180ba19f35619c20ec21b31
+sha256: 9319e54d83e9c6895cecf22125807a7f0749fa6e7d89efcf825e11f2dd64371d
 rows: 742
 kinds:
   domain-capability: 366
