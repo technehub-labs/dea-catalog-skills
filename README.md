@@ -27,10 +27,11 @@ Relationships are typed and directed by the metamodel. The owning catalogue stor
 | Relationship | Canonical assertion | Ownership and use |
 |---|---|---|
 | `dea:requires` / `dea:required-by` | Role → Skill / Skill ← Role | Stored on the Role record in [`dea-catalog-roles`](https://github.com/technehub-labs/dea-catalog-roles). The Skills-side “required by” view is derived. |
-| `dea:has-skill` | Actor → Skill | Stored on the Actor side where possession is evidenced and admitted; the Skills catalogue remains the owner of the target Skill identity. |
+| `dea:fulfills` | Actor → Role | Stored on the Actor side; expresses that an Actor fulfils a canonical Role. It does not assert individual possession of every Skill required by that Role. |
+| `dea:has-skill` | Agent → AgentSkill | Agentic-profile relationship only. It is not an Actor → Skill relationship; `AgentSkill` and business-profile `Skill` are distinct entity types. |
 | `dea:contributes-to` | Skill → BusinessCapability | A proposed metamodel extension tracked in [`dea-metamodel#226`](https://github.com/technehub-labs/dea-metamodel/issues/226). Do not publish this edge as normative until the metamodel change is ratified and its schema/tooling cascade is complete. |
 
-A Skill record does not establish that a particular Actor possesses it, that a Role requires it, or that it has caused a Capability outcome. Those are separate, evidence-bearing relationship assertions owned by the relevant source catalogue. The relationship-instance lifecycle and provenance are independent of both endpoint entity lifecycles: a `proposed` or `planned` edge must not be interpreted as a current relationship merely because its source and target entities are active.
+A Skill record does not establish that a particular Actor possesses it, that a Role requires it, or that it has caused a Capability outcome. Role requirements are asserted by Role → Skill `dea:requires`; Actor → Role `dea:fulfills` does not imply Actor possession. The current metamodel has no normative Actor → Skill possession relationship. The similarly named `dea:has-skill` is constrained to Agent → AgentSkill. This semantic gap is tracked in [dea-metamodel#251](https://github.com/technehub-labs/dea-metamodel/issues/251). The relationship-instance lifecycle and provenance are independent of both endpoint entity lifecycles: a `proposed` or `planned` edge must not be interpreted as a current relationship merely because its source and target entities are active.
 
 ## Record structure and lifecycle
 
@@ -50,7 +51,7 @@ Lifecycle transitions and admission evidence are governed through this repositor
 
 The Role catalogue consumes Skills through canonical `skills:` identifiers. Its cross-catalogue validator reads the published Skills inventory from `CATALOG.yaml` (or the entity tree fallback) and fails when a referenced ID contradicts that inventory. The completed CR-DEA-SKL-02 interlock recorded 742 distinct Skill targets resolving to 742 published records. This is an **identity-resolution result**, not proof that every referencing relationship is current or evidentially approved.
 
-The Actors catalogue may also consume Skill identities through `dea:has-skill`. Actor possession must not be inferred from an Actor's type, role, responsibilities, worked examples, or an unverified candidate list. Each assertion needs its own evidence and lifecycle qualification.
+The Actors catalogue must not use `dea:has-skill` to consume business-profile Skill identities: the normative registry constrains that relationship to Agent → AgentSkill. Until [dea-metamodel#251](https://github.com/technehub-labs/dea-metamodel/issues/251) resolves the business-profile possession semantics, Actor capabilities remain descriptive or are represented through the currently valid Actor → Role `dea:fulfills` relationship. Role requirements must not be treated as proof of individual possession.
 
 Cross-catalogue references are one-way, embedded and resolved against an approved immutable catalogue revision (pin). They are not runtime lookups and do not create back-references in the target catalogue. Upstream changes trigger the applicable referential-integrity revalidation; they do not retroactively rewrite rooted identity.
 
