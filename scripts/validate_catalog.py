@@ -51,7 +51,7 @@ def main() -> int:
     if pointer_model.get("entity_id") != catalog.get("entity_id"):
         problems.append("entity_id differs between CATALOG.yaml and metamodel-pointer.yaml")
     compatibility_version = catalog.get("metamodel_version")
-    if not isinstance(compatibility_version, str) or not re.fullmatch(r"v\\d+\\.\\d+\\.\\d+(?:-[a-z0-9.]+)?", compatibility_version):
+    if not isinstance(compatibility_version, str) or not re.fullmatch(r"v\d+\.\d+\.\d+(?:-[a-z0-9.]+)?", compatibility_version):
         problems.append("CATALOG.yaml metamodel_version must be a well-formed catalogue compatibility version")
 
     records = list(_catalog.load_skills())
