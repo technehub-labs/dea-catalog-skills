@@ -30,7 +30,7 @@ Relationships are typed and directed by the metamodel. The owning catalogue stor
 | `dea:has-skill` | Actor → Skill | Stored on the Actor side where possession is evidenced and admitted; the Skills catalogue remains the owner of the target Skill identity. |
 | `dea:contributes-to` | Skill → BusinessCapability | A proposed metamodel extension tracked in [`dea-metamodel#226`](https://github.com/technehub-labs/dea-metamodel/issues/226). Do not publish this edge as normative until the metamodel change is ratified and its schema/tooling cascade is complete. |
 
-A Skill record does not establish that a particular Actor possesses it, that a Role requires it, or that it has caused a Capability outcome. Those are separate, evidence-bearing relationship assertions owned by the relevant source catalogue.
+A Skill record does not establish that a particular Actor possesses it, that a Role requires it, or that it has caused a Capability outcome. Those are separate, evidence-bearing relationship assertions owned by the relevant source catalogue. The relationship-instance lifecycle and provenance are independent of both endpoint entity lifecycles: a `proposed` or `planned` edge must not be interpreted as a current relationship merely because its source and target entities are active.
 
 ## Record structure and lifecycle
 
@@ -48,7 +48,7 @@ Lifecycle transitions and admission evidence are governed through this repositor
 
 ## Cross-catalogue integrity
 
-The Role catalogue consumes Skills through canonical `skills:` identifiers. Its cross-catalogue validator reads the published Skills inventory from `CATALOG.yaml` (or the entity tree fallback) and fails when a referenced ID contradicts that inventory. The completed CR-DEA-SKL-02 interlock recorded 742 distinct Skill targets resolving to 742 published records.
+The Role catalogue consumes Skills through canonical `skills:` identifiers. Its cross-catalogue validator reads the published Skills inventory from `CATALOG.yaml` (or the entity tree fallback) and fails when a referenced ID contradicts that inventory. The completed CR-DEA-SKL-02 interlock recorded 742 distinct Skill targets resolving to 742 published records. This is an **identity-resolution result**, not proof that every referencing relationship is current or evidentially approved.
 
 The Actors catalogue may also consume Skill identities through `dea:has-skill`. Actor possession must not be inferred from an Actor's type, role, responsibilities, worked examples, or an unverified candidate list. Each assertion needs its own evidence and lifecycle qualification.
 
