@@ -1,3 +1,4 @@
+# Continuous validation contract for canonical Skill records and the published index.
 name: validate-skills
 
 on:
