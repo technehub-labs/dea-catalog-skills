@@ -12,13 +12,15 @@ The catalogue is a semantic content layer, not a role catalogue, an Actor regist
 
 - **Entity type:** `dea:entity-skill` (`SKL`)
 - **Allocation:** L3 — People, Skills & Culture
-- **OpenDEAM root-model pin:** `v0.3.0` (ADR-0003)
+- **Legacy OpenDEAM consumer pin:** `v0.3.0` (ADR-0003); current root-model release is `v0.9.5`. Pin/projection alignment is pending [issue #12](https://github.com/technehub-labs/dea-catalog-skills/issues/12).
+- **Root-model allocation lifecycle:** `planned` in OpenDEAM `v0.9.5`; this is distinct from the catalogue's active content lifecycle.
+- **Vendored Skill schema bundle:** `1.0.0`; this schema version is distinct from the OpenDEAM root-model version.
 - **Catalogue status:** active
 - **Canonical records:** 742 active Skills
 - **Admission:** CR-DEA-SKL-03; the corpus was promoted to active `0.2.0` on 2026-12-06.
 - **Machine-readable index:** [`CATALOG.yaml`](./CATALOG.yaml)
 
-The index is the authoritative published inventory and supplies each canonical ID, lifecycle state, version and id-derived record path. Do not infer catalogue state from older allocation notes or historical issue descriptions.
+The index is the authoritative published inventory and supplies each canonical ID, lifecycle state, version and id-derived record path. The current catalogue content is active, but its allocation pointer and entity metadata still carry the legacy `v0.3.0` model pin; do not interpret the green legacy allocation workflow as current-release conformance.
 
 ## Semantic relationships and ownership
 
