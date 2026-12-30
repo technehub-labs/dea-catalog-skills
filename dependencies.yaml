@@ -10,19 +10,29 @@ model_relationships:
     rel_type: dependency
     cardinality: 0..N:0..N
     catalog: technehub-labs/dea-catalog-roles
-    status: partially-resolvable
-    counts:
-      batch_edges: 12023
-      resolvable_now: 2473
-      pending: 9550
+    status: resolved-at-last-interlock
+    verification:
+      change_request: CR-DEA-SKL-02
+      pull_request: https://github.com/technehub-labs/dea-catalog-skills/pull/4
+      verified_at: '2026-11-15'
+      distinct_skill_targets: 742
+      resolved_skill_targets: 742
+      unresolved_skill_targets: 0
+    historical_ingestion:
+      source: CR-DEA-ROL-05 6000-role ingestion batch
+      as_of: '2026-11-12'
+      required_by_edges: 12023
+      resolvable_edges_at_that_time: 2473
+      pending_edges_at_that_time: 9550
+      note: >-
+        These edge counts describe the earlier partial-admission snapshot and
+        are retained for historical traceability only. They are not current
+        catalogue totals and must not be presented as the current resolution
+        state.
     note: >-
-      Stored instance edges live on the role side (source role, target
-      skill, relationship_type: requires) per CR-2 S7/S8: canonical
-      direction is source-to-target and inverse views are generated,
-      never stored. Of the 12023 required-by edges asserted by the
-      6000-role ingestion batch, 2473 resolve against the 1225 roles
-      admitted to date in dea-catalog-roles; the remaining 9550 go
-      pending until the outstanding candidate roles are admitted via CR.
-      Role-side references must resolve against this catalog's published
-      ids (scripts/check_cross_catalog_refs.py in the roles repo, updated
-      to probe id-derived paths per CR-DEA-ROL-24).
+      Stored instance edges live on the Role side (source Role, target Skill,
+      relationship_type: requires) per CR-2 S7/S8. The inverse required-by
+      view is generated and is never stored on Skill records. Revalidate this
+      dependency against the current approved Roles and Skills revisions
+      before a new coordinated release; a historical 742/742 interlock is
+      not a substitute for current pin-pair conformance evidence.
