@@ -10,7 +10,7 @@ model_relationships:
     rel_type: dependency
     cardinality: 0..N:0..N
     catalog: technehub-labs/dea-catalog-roles
-    status: resolved-at-last-interlock
+    status: resolved-at-current-main-observation
     verification:
       change_request: CR-DEA-SKL-02
       pull_request: https://github.com/technehub-labs/dea-catalog-skills/pull/4
@@ -18,6 +18,22 @@ model_relationships:
       distinct_skill_targets: 742
       resolved_skill_targets: 742
       unresolved_skill_targets: 0
+    current_main_observation:
+      observed_at: '2026-12-30'
+      consumer_repository: technehub-labs/dea-catalog-roles
+      consumer_commit: 74256cfef8c0a6274a50bcb2ce80dcc2b91a5e9a
+      target_repository: technehub-labs/dea-catalog-skills
+      target_commit: c8e66ce75f9e6e63fe0eaef563456aea595f2f4a
+      workflow_run: https://github.com/technehub-labs/dea-catalog-roles/actions/runs/52722781145
+      resolved_relationship_instances: 2470
+      distinct_skill_targets: 742
+      unresolved_targets: 0
+      warnings: 0
+      qualification: >-
+        Current-default-branch CI observation only. The Roles checker reads the
+        Skills default-branch CATALOG.yaml; this is not an owner-approved
+        immutable historical/current snapshot pair and does not validate the
+        lifecycle or provenance of each relationship instance.
     historical_ingestion:
       source: CR-DEA-ROL-05 6000-role ingestion batch
       as_of: '2026-11-12'
@@ -32,13 +48,11 @@ model_relationships:
     note: >-
       Stored instance edges live on the Role side (source Role, target Skill,
       relationship_type: requires) per CR-2 S7/S8. The inverse required-by
-      view is generated and is never stored on Skill records. The 742/742
-      result establishes target identity resolution only; it does not certify
-      relationship status, evidence quality, or current-use eligibility. Those
-      are independently governed by each relationship instance under the
-      metamodel. Revalidate this
-      dependency against the current approved Roles and Skills revisions
-      before a new coordinated release. CR-024 owner confirmation and
-      immutable pin-pair qualification are tracked in Skills issue #10; a
-      historical 742/742 interlock is not a substitute for current pin-pair
-      conformance evidence.
+      view is generated and is never stored on Skill records. Current CI
+      confirms target identity resolution only; it does not certify each
+      relationship's status, evidence quality, or current-use eligibility.
+      Those are independently governed by each relationship instance under
+      the metamodel. Revalidate this dependency against approved immutable
+      Roles and Skills revisions before a coordinated release. CR-024 owner
+      confirmation and immutable pin-pair qualification are tracked in Skills
+      issue #10; the current-main observation is not a substitute for them.
