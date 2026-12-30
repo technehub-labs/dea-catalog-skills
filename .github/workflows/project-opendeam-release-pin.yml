@@ -1,23 +1,21 @@
 name: project-opendeam-release-pin
 
 on:
-  pull_request:
-    branches: [main]
-    types: [opened, synchronize, reopened]
+  push:
+    branches: [cr-skl-opendeam-v0.9.5-projection]
 
 permissions:
   contents: write
-  pull-requests: read
 
 jobs:
   project:
-    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'cr-skl-opendeam-v0.9.5-projection'
+    if: github.ref == 'refs/heads/cr-skl-opendeam-v0.9.5-projection'
     runs-on: ubuntu-latest
     steps:
-      - name: Check out Skills PR branch
+      - name: Check out Skills projection branch
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.head_ref }}
+          ref: ${{ github.ref_name }}
           persist-credentials: true
       - name: Check out OpenDEAM v0.9.5
         uses: actions/checkout@v4
@@ -45,4 +43,4 @@ jobs:
             exit 0
           fi
           git commit -m "chore: project Skills allocation from OpenDEAM v0.9.5"
-          git push origin "HEAD:${GITHUB_HEAD_REF}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
