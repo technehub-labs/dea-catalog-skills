@@ -1,28 +1,76 @@
-# dea-catalog-skills
+# DEA Skill Catalogue
 
-> DEA catalog for **Skill** — OpenDEAM v0.3.0 (ADR-0003).
+> Canonical catalogue of **Skill** entities for the Open Digital Enterprise Architecture Metamodel (OpenDEAM).
 
-## Skill (`SKL`)
+## Purpose and architectural position
 
-- **Entity id:** `dea:entity-skill`
-- **Allocation:** L3 · L3-people-skills-culture
-- **Status:** proposed
+This repository is the authoritative source for Skill identities and Skill definitions used across the DEA catalogue ecosystem. A Skill describes a competency an individual Actor possesses or may need to develop. It is distinct from a **BusinessCapability**: a Skill is an individual-level competency, while a BusinessCapability describes an enterprise's potential to achieve an effect.
 
-A capability an individual Actor possesses or must develop. Distinct from Business Capability, which belongs to the enterprise, not a person.
+The catalogue is a semantic content layer, not a role catalogue, an Actor register, a competency-assessment system, or a runtime measurement store. Consumers reference the canonical Skill identifier; they do not create local copies of Skill definitions.
 
-## Relationships (from the OpenDEAM model)
+## Current catalogue state
 
-- **SKL → ROL** — required by (dependency, 0..N:0..N)
+- **Entity type:** `dea:entity-skill` (`SKL`)
+- **Allocation:** L3 — People, Skills & Culture
+- **OpenDEAM root-model pin:** `v0.3.0` (ADR-0003)
+- **Catalogue status:** active
+- **Canonical records:** 742 active Skills
+- **Admission:** CR-DEA-SKL-03; the corpus was promoted to active `0.2.0` on 2026-12-06.
+- **Machine-readable index:** [`CATALOG.yaml`](./CATALOG.yaml)
 
-## Allocation contract
+The index is the authoritative published inventory and supplies each canonical ID, lifecycle state, version and id-derived record path. Do not infer catalogue state from older allocation notes or historical issue descriptions.
 
-This repo's `metamodel-pointer.yaml` is validated in CI against the pinned
-OpenDEAM root model (`v0.3.0`) via the reusable
-`validate-against-model.yml` workflow. Drift fails CI.
+## Semantic relationships and ownership
 
-Content (entity instances) lands when the entity promotes from
-`proposed` to `planned`/`scaffold` per the model lifecycle.
+Relationships are typed and directed by the metamodel. The owning catalogue stores its side of a relationship; inverse views are derived rather than independently asserted.
 
-## License
+| Relationship | Canonical assertion | Ownership and use |
+|---|---|---|
+| `dea:requires` / `dea:required-by` | Role → Skill / Skill ← Role | Stored on the Role record in [`dea-catalog-roles`](https://github.com/technehub-labs/dea-catalog-roles). The Skills-side “required by” view is derived. |
+| `dea:has-skill` | Actor → Skill | Stored on the Actor side where possession is evidenced and admitted; the Skills catalogue remains the owner of the target Skill identity. |
+| `dea:contributes-to` | Skill → BusinessCapability | A proposed metamodel extension tracked in [`dea-metamodel#226`](https://github.com/technehub-labs/dea-metamodel/issues/226). Do not publish this edge as normative until the metamodel change is ratified and its schema/tooling cascade is complete. |
 
-Apache 2.0 — see [LICENSE](./LICENSE) and [NOTICE](./NOTICE).
+A Skill record does not establish that a particular Actor possesses it, that a Role requires it, or that it has caused a Capability outcome. Those are separate, evidence-bearing relationship assertions owned by the relevant source catalogue.
+
+## Record structure and lifecycle
+
+Canonical records are stored in the CR-MET-024 sharded layout:
+
+```text
+entities/v1-alpha/<shard>/<skill-id>/<skill-id>.yaml
+```
+
+The path is derived from the canonical identifier. Do not rename IDs or move records independently of the storage-layout contract.
+
+Skill instances validate against the vendored Skill schema in [`schemas/skill.schema.json`](./schemas/skill.schema.json), with shared entity and relationship schemas under [`schemas/`](./schemas/). The normative entity and relationship definitions remain in [`dea-metamodel`](https://github.com/technehub-labs/dea-metamodel); vendored schemas are validation inputs, not an independent semantic authority.
+
+Lifecycle transitions and admission evidence are governed through this repository's change-request process. The current corpus is active; new candidate Skills must still pass evidence, distinctness, semantic, architectural and schema/conformance review before admission. A consumer request or a generated demand list is evidence of demand, not by itself evidence that a new Skill is distinct or admissible.
+
+## Cross-catalogue integrity
+
+The Role catalogue consumes Skills through canonical `skills:` identifiers. Its cross-catalogue validator reads the published Skills inventory from `CATALOG.yaml` (or the entity tree fallback) and fails when a referenced ID contradicts that inventory. The completed CR-DEA-SKL-02 interlock recorded 742 distinct Skill targets resolving to 742 published records.
+
+The Actors catalogue may also consume Skill identities through `dea:has-skill`. Actor possession must not be inferred from an Actor's type, role, responsibilities, worked examples, or an unverified candidate list. Each assertion needs its own evidence and lifecycle qualification.
+
+Cross-catalogue references are one-way, embedded and resolved against an approved immutable catalogue revision (pin). They are not runtime lookups and do not create back-references in the target catalogue. Upstream changes trigger the applicable referential-integrity revalidation; they do not retroactively rewrite rooted identity.
+
+## How to use this catalogue
+
+1. Find the Skill by canonical ID in [`CATALOG.yaml`](./CATALOG.yaml).
+2. Read the record at its indexed path and check its lifecycle state and version.
+3. Reference that ID from the source entity's typed relationship instance.
+4. Pin the approved catalogue revision in the consuming artefact or release manifest.
+5. Run the relevant catalogue and cross-catalogue conformance gates before promoting or releasing the consumer record.
+
+Do not store inverse `required_by` assertions here, invent a `skills:` ID in a consuming repository, or resolve catalogue references dynamically at runtime.
+
+## Related repositories
+
+- [dea-metamodel](https://github.com/technehub-labs/dea-metamodel) — normative entity, relationship and schema definitions.
+- [dea-catalog-roles](https://github.com/technehub-labs/dea-catalog-roles) — canonical Role records and Role → Skill requirements.
+- [dea-catalog-actors](https://github.com/technehub-labs/dea-catalog-actors) — canonical Actor records and evidenced Actor → Skill possession.
+- [dea-metaframework](https://github.com/technehub-labs/dea-metaframework) — catalogue storage and conformance conventions.
+
+## Licence
+
+Apache 2.0 — see [`LICENSE`](./LICENSE) and [`NOTICE`](./NOTICE).
