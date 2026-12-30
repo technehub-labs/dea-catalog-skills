@@ -1,6 +1,6 @@
 # Dependencies — Skill (SKL)
-# Legacy consumer pin: OpenDEAM v0.3.0 (ADR-0003); current root-model main is v0.9.5.
-# Resolve the allocation projection and metadata pin under Skills issue #12.
+# OpenDEAM consumer allocation projected from the authorised v0.9.5 release.
+# Root-model lifecycle: planned; catalogue content lifecycle: active.
 
 model_relationships:
   - from_entity: dea:entity-skill

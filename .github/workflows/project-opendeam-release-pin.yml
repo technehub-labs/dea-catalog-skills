@@ -1,0 +1,48 @@
+name: project-opendeam-release-pin
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  project:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'cr-skl-opendeam-v0.9.5-projection'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Skills PR branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          persist-credentials: true
+      - name: Check out OpenDEAM v0.9.5
+        uses: actions/checkout@v4
+        with:
+          repository: technehub-labs/dea-architecture-framework
+          ref: v0.9.5
+          path: .opendeam
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install projection dependency
+        run: python -m pip install pyyaml
+      - name: Project the canonical release allocation
+        run: |
+          python scripts/project_skills_release.py \
+            --model .opendeam/model/opendeam-model.yaml \
+            --projection-script .opendeam/scripts/project_catalogue_allocation.py
+      - name: Commit generated projection
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add metamodel-pointer.yaml CATALOG.yaml entities ingestion scripts/promote_skills.py
+          if git diff --cached --quiet; then
+            echo "Projection already current; no generated changes."
+            exit 0
+          fi
+          git commit -m "chore: project Skills allocation from OpenDEAM v0.9.5"
+          git push origin "HEAD:${GITHUB_HEAD_REF}"
