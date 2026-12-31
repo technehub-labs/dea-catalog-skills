@@ -140,7 +140,8 @@ flowchart LR
 | Derived `required-by` view | Skill ← Role | An inverse view of Role-side requirements. It is generated from source-owned Role assertions; it is not stored as an independently maintained Skill-side edge. |
 | `dea:fulfills` | Actor → Role | An Actor fulfils a Role. This does not establish possession of each Skill required by that Role. |
 | `dea:has-skill` | Agent → AgentSkill | An agentic-profile relationship. `AgentSkill` is distinct from the business-profile `Skill` entity. |
-| `dea:possesses-skill` | Actor → Skill | Normative business-profile possession assertion introduced by CR-MET-033. It is source-owned by Actor, temporal and requires provenance. Its inverse `dea:skill-possessed-by` is a derived Skill-side view. |\n| Assessment profile | AssessmentSubject / AssessmentResult → Skill / Actor scope | Proficiency is evaluated through the existing Assessment profile and framework; it is not an intrinsic property of Skill or implied by possession. |
+| `dea:possesses-skill` | Actor → Skill | Normative business-profile possession assertion introduced by CR-MET-033. It is source-owned by Actor, temporal and requires provenance. Its inverse `dea:skill-possessed-by` is a derived Skill-side view. |
+| Assessment profile | AssessmentSubject / AssessmentResult → Skill / Actor scope | Proficiency is evaluated through the existing Assessment profile and framework; it is not an intrinsic property of Skill or implied by possession. |
 | `dea:contributes-to` | Skill → BusinessCapability | Proposed metamodel extension tracked in [dea-metamodel#226](https://github.com/technehub-labs/dea-metamodel/issues/226). Do not publish as normative until ratified and cascaded through schemas and tooling. |
 
 ### The inference boundary matters
