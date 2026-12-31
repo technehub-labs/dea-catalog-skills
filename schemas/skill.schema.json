@@ -3,7 +3,7 @@
   "$id": "https://technehub-labs.github.io/dea-metamodel/schemas/entities/skill.json",
   "metamodel_version": "1.0.0",
   "title": "Skill",
-  "description": "A capability an individual Actor possesses or must develop. Distinct from Business Capability, which belongs to the enterprise, not a person. OpenDEAM v0.3.0 (ADR-0003), L3/People, Skills & Culture.",
+  "description": "A capability an individual Actor possesses or must develop. Distinct from Business Capability, which belongs to the enterprise, not a person.",
   "type": "object",
   "required": [
     "id",
