@@ -127,9 +127,9 @@ Relationships are typed, directed assertions governed by the metamodel. The cata
 flowchart LR
     A["Actor"] -->|"dea:fulfills\nsource-owned by Actor"| R["Role"]
     R -->|"dea:requires\nsource-owned by Role"| S["Skill"]
+    A -->|"dea:possesses-skill\nsource-owned by Actor"| S
     G["Agent"] -->|"dea:has-skill"| AS["AgentSkill"]
     S -.->|"dea:contributes-to\nproposed; not normative"| B["BusinessCapability"]
-    A -.->|"Actor → Skill possession\nnot currently normative"| S
 ```
 
 *Figure 3 — Current relationship boundaries. Dashed edges are not available as normative business-profile assertions.*
@@ -140,7 +140,7 @@ flowchart LR
 | Derived `required-by` view | Skill ← Role | An inverse view of Role-side requirements. It is generated from source-owned Role assertions; it is not stored as an independently maintained Skill-side edge. |
 | `dea:fulfills` | Actor → Role | An Actor fulfils a Role. This does not establish possession of each Skill required by that Role. |
 | `dea:has-skill` | Agent → AgentSkill | An agentic-profile relationship. `AgentSkill` is distinct from the business-profile `Skill` entity. |
-| Actor → Skill possession | Not currently normative | Do not infer it from Actor → Role and Role → Skill. The semantic decision is tracked in [dea-metamodel#251](https://github.com/technehub-labs/dea-metamodel/issues/251). |
+| `dea:possesses-skill` | Actor → Skill | Normative business-profile possession assertion introduced by CR-MET-033. It is source-owned by Actor, temporal and requires provenance. Its inverse `dea:skill-possessed-by` is a derived Skill-side view. |\n| Assessment profile | AssessmentSubject / AssessmentResult → Skill / Actor scope | Proficiency is evaluated through the existing Assessment profile and framework; it is not an intrinsic property of Skill or implied by possession. |
 | `dea:contributes-to` | Skill → BusinessCapability | Proposed metamodel extension tracked in [dea-metamodel#226](https://github.com/technehub-labs/dea-metamodel/issues/226). Do not publish as normative until ratified and cascaded through schemas and tooling. |
 
 ### The inference boundary matters
@@ -154,7 +154,7 @@ Role requires Skill
 Therefore Actor possesses Skill   (INVALID INFERENCE)
 ```
 
-The two source-owned relationships establish a role requirement and an Actor's fulfilment of that Role. They do not constitute an individual assessment, demonstrated proficiency, or evidence of possession. A consuming system must not convert structural role requirements into personal competency claims.
+The Role → Skill requirement and Actor → Role fulfilment do not constitute an Actor → Skill `dea:possesses-skill` assertion. Possession must be stated through that separate, provenance-bearing relationship. Even a possession assertion does not establish a particular proficiency level; proficiency is evaluated through the existing Assessment profile. A consuming system must not convert structural role requirements into personal competency claims.
 
 Likewise, a Skill record's active lifecycle does not automatically activate every relationship that references it. Entity lifecycle, relationship lifecycle, provenance, evidence quality and eligibility for a particular use are separate controls.
 
