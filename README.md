@@ -1,4 +1,5 @@
-# DEA Skill Catalogue
+# Skill Catalogue
+* Open Digital Enterprise Architecture 
 
 > Canonical catalogue of **Skill** entities for the Open Digital Enterprise Architecture Metamodel (OpenDEAM).
 
