@@ -24,7 +24,7 @@ The catalogue definition deliberately separates the identity of a Skill from cla
 - A **relationship instance** states a governed assertion between identified entities, with its own status and provenance.
 - An **assessment or evidence record** (where a consuming solution provides one) records an observation about a particular Actor; it is not created merely by referencing a Skill.
 
-The canonical schema describes Skill as “a capability an individual Actor possesses or must develop”. In this context, *capability* is used at the individual competency level. It must not be conflated with the enterprise-level **BusinessCapability** construct.
+The normative OpenDEA metamodel defines `dea:Skill` as: **“A capability an individual Actor possesses or must develop. Distinct from Business Capability, which belongs to the enterprise, not a person.”** This class-level definition governs every record in this catalogue. Each record's `description` is a contextual specialization of that meaning, not a replacement for it. Skill remains distinct from `dea:Concept`: the Concept entity's `definition` property is not automatically inherited by every entity type. See the [Skill definition contract](./docs/skill-definition-contract.md) and [CR-DEA-SKL-04](./change-requests/CR-DEA-SKL-04-metamodel-definition-inheritance.md).
 
 ### Why a canonical Skill catalogue?
 
